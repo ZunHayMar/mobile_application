@@ -1,0 +1,413 @@
+@charset "utf-8";
+
+html {
+  /* ブラウザのデフォルトが16px */
+  /* 1emが10pxになるように調整 */
+  font-size: 62.5%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  line-height: 1.5;
+  color: rgb(73, 72, 72);
+  font-size: 1.6rem;
+  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN",
+    "Hiragino Sans", Meiryo, sans-serif;
+  text-align: center;
+
+  /* クリスマスの背景画像 */
+  background-image: url("../img/christmas_top.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+header,
+footer,
+h1,
+h2,
+h3,
+p,
+div,
+.container01,
+.filler01 {
+  margin: 0.2em 0em 0em 0em;
+  padding: 0.1em;
+}
+
+/*****************************/
+/* 見出し（みだし） */
+/*****************************/
+
+header {
+  position: fixed;
+  top: 0em;
+  left: 0em;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: transparent;
+  z-index: 10;
+}
+
+h1 {
+  font: 2em Rajdhani, "Noto Sans JP", sans-serif;
+  font-weight: bold;
+  color: white;
+
+  /* クリスマスカラー */
+  background: linear-gradient(135deg, #800020, #d62828, #ff4757, #800020);
+
+  border: 3px solid #ffd700;
+  border-radius: 0 0 20px 20px;
+  padding: 0.3em;
+
+  text-shadow: 0 0 5px white, 0 0 10px gold;
+
+  box-shadow: 0 0 10px gold, 0 0 20px #ffb347;
+}
+
+/* タイトルの飾り */
+
+h1::before {
+  content: "🎄 ❄ ";
+}
+
+h1::after {
+  content: " ❄ 🎄";
+}
+
+h2 {
+  padding-left: 0.5em;
+  border-left: solid 0.5em #d62828;
+  text-align: left;
+  color: #a80006;
+  text-shadow: 0 0 5px white;
+}
+
+h2::before {
+  content: "🎁 ";
+}
+
+/*****************************/
+/* ページ */
+/*****************************/
+
+main {
+  position: relative;
+  z-index: 1;
+  margin-top: 4.5em;
+  overflow: auto;
+}
+
+/*****************************/
+/* セクション(section) */
+/*****************************/
+
+.container {
+  margin-top: 1em;
+  margin-right: auto;
+  margin-left: auto;
+  padding: 1em;
+
+  width: 60%;
+
+  /* 半透明の背景 */
+  background-color: rgba(255, 250, 250, 0.55);
+  backdrop-filter: blur(1px);
+
+  border: 3px solid #ffe4a1;
+  border-radius: 2em;
+
+  backdrop-filter: blur(3px);
+
+  /* イルミネーション */
+  box-shadow: 0 0 10px white, 0 0 20px gold, 0 0 35px #ffb347;
+
+  animation: illumination 3s ease-in-out infinite;
+}
+
+main > p {
+  font-size: 1.2em;
+  font-weight: bold;
+}
+
+/*****************************/
+/* アンカー(anchor) */
+/*****************************/
+
+a {
+  color: #800020;
+  font-weight: 900;
+  text-decoration: none;
+  display: block;
+}
+
+/* マウスを乗せたとき */
+
+a:hover {
+  opacity: 1;
+  filter: none;
+  color: #ff4081;
+}
+
+/*****************************/
+/* container item */
+/*****************************/
+
+.sub_container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  align-items: flex-start;
+  font-size: 0.9em;
+  gap: 1em;
+  margin-top: 0.8em;
+  margin-bottom: 0.8em;
+}
+
+.item01 {
+  position: relative;
+  width: 8em;
+  min-height: 9em;
+  height: auto;
+  margin: 0;
+  line-height: 1.3em;
+  overflow: visible;
+
+  padding: 0.8em;
+
+  background-color: rgba(255, 255, 255, 0.85);
+  border: 2px solid #ffd700;
+  border-radius: 1.5em;
+
+  box-shadow: 0 0 10px #ffcf75;
+
+  transition: 0.3s;
+}
+
+.item02 {
+  position: relative;
+  width: 8em;
+  min-height: 11em;
+  height: auto;
+  margin: 0;
+  line-height: 1.3em;
+  overflow: visible;
+
+  padding: 0.8em;
+
+  background-color: rgba(255, 255, 255, 0.85);
+  border: 2px solid #ffd700;
+  border-radius: 1.5em;
+
+  box-shadow: 0 0 10px #ffcf75;
+
+  transition: 0.3s;
+}
+
+/* マウスオーバー */
+
+.item01:hover,
+.item02:hover {
+  transform: translateY(-5px) scale(1.08);
+
+  background-color: #fff0f5;
+
+  box-shadow: 0 0 10px white, 0 0 20px #ff69b4, 0 0 30px #ffb6c1;
+}
+
+/*****************************/
+/* アプリの画像 */
+/*****************************/
+
+.item01 img,
+.item02 img {
+  width: 6em;
+  height: 6em;
+  object-fit: contain;
+
+  border-radius: 1em;
+  border: 2px solid white;
+
+  box-shadow: 0 0 8px #ffcf75;
+  margin-bottom: 0.4em;
+
+  transition: 0.3s;
+}
+
+.item01 .img_fit {
+  width: 6em;
+  height: 6em;
+  object-fit: contain;
+  overflow: hidden;
+}
+
+.item01 img:hover,
+.item02 img:hover {
+  transform: scale(1.1);
+}
+
+/*****************************/
+/* 雪のアニメーション */
+/*****************************/
+
+body::before {
+  content: "";
+  position: fixed;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  pointer-events: none;
+  z-index: 100;
+
+  background-image: radial-gradient(circle, white 2px, transparent 3px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.9) 3px, transparent 4px),
+    radial-gradient(circle, white 1px, transparent 2px);
+
+  background-size: 150px 150px, 250px 250px, 100px 100px;
+
+  animation: snowfall 12s linear infinite;
+}
+
+/* 雪が降る動き */
+
+@keyframes snowfall {
+  from {
+    background-position: 0 0, 0 0, 0 0;
+  }
+
+  to {
+    background-position: 150px 600px, -250px 1000px, 100px 400px;
+  }
+}
+
+/*****************************/
+/* イルミネーション */
+/*****************************/
+
+@keyframes illumination {
+  0%,
+  100% {
+    box-shadow: 0 0 10px white, 0 0 20px gold;
+  }
+
+  50% {
+    box-shadow: 0 0 20px white, 0 0 35px #ffd700, 0 0 50px #ffb6c1;
+  }
+}
+
+/*****************************/
+/* フッター */
+/*****************************/
+
+footer > p {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 0.5em;
+
+  color: white;
+  font: 1em Rajdhani, sans-serif;
+  text-align: center;
+
+  background: linear-gradient(135deg, #800020, #d62828, #800020);
+
+  border: 2px solid gold;
+  border-radius: 15px;
+
+  text-shadow: 0 0 5px white;
+  box-shadow: 0 0 15px gold;
+}
+
+footer > p::before {
+  content: "❄️ ";
+}
+
+footer > p::after {
+  content: " ❄️";
+}
+
+.filler01 {
+  height: 1em;
+}
+
+/*******************************************************/
+/* レスポンシブ対応 */
+/* mobileのときのスタイル */
+/*******************************************************/
+
+@media screen and (max-width: 480px) {
+  body {
+    background-attachment: scroll;
+  }
+
+  h1 {
+    font-size: 1.5em;
+  }
+
+  h2 {
+    font-size: 1.2em;
+  }
+
+  main {
+    margin-top: 3.5em;
+  }
+
+  .container {
+    width: 94%;
+    padding: 0.5em;
+  }
+
+  .sub_container {
+    font-size: 0.75em;
+    gap: 0.5em;
+  }
+
+  .item01,
+  .item02 {
+    width: 7em;
+    padding: 0.4em;
+  }
+
+  .item01 img,
+  .item02 img,
+  .item01 .img_fit {
+    width: 5em;
+    height: 5em;
+  }
+
+  footer > p {
+    font-size: 0.7em;
+  }
+}
+
+/* アニメーションを減らす設定 */
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  .container {
+    animation: none;
+  }
+
+  .item01,
+  .item02,
+  .item01 img,
+  .item02 img {
+    transition: none;
+  }
+}
